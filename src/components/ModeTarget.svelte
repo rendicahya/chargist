@@ -44,6 +44,7 @@
   bind:value={targetBattery}
   min={0} max={100} unit="%"
   tickMin="0%" tickMid="50%" tickMax="100%"
+  secondaryValue={batteryCapacity > 0 ? `${(batteryCapacity * targetBattery / 100).toFixed(1)} kWh` : null}
   warning={T.warningOver80}
   warningThreshold={80}
 />

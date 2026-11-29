@@ -97,6 +97,7 @@
         bind:value={currentBattery}
         min={0} max={100} unit="%"
         tickMin="0%" tickMid="50%" tickMax="100%"
+        secondaryValue={batteryCapacity > 0 ? `${(batteryCapacity * currentBattery / 100).toFixed(1)} kWh` : null}
         error={currentBatteryError}
       />
 

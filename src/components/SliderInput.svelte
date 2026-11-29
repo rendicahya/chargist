@@ -15,6 +15,7 @@
   export let warning = null; // teks peringatan opsional
   export let warningThreshold = null; // nilai trigger peringatan
   export let displayValue = null; // override tampilan nilai jika perlu
+  export let secondaryValue = null; // keterangan tambahan di samping nilai, mis. ekuivalen kWh
 
   // Geser nilai satu step; dibulatkan ke jumlah desimal step supaya tidak muncul 0.8200000001
   function nudge(direction) {
@@ -36,6 +37,9 @@
       <span class="text-sm font-bold text-{color}-600">
         {displayValue !== null ? displayValue : `${value}${unit}`}
       </span>
+      {#if secondaryValue !== null}
+        <span class="text-xs font-normal text-slate-400">· {secondaryValue}</span>
+      {/if}
     </span>
   </div>
   <div class="flex items-center gap-3">
