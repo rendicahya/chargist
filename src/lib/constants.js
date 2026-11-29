@@ -11,6 +11,9 @@ export const DEFAULTS = {
   availableMinutes: 0,
   budget: 50000,
   energyKwh: 20,
+  meterStart: 0,
+  meterEnd: 0,
+  socEnd: 80,
 };
 
 export const EV_PRESETS = [

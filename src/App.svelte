@@ -6,6 +6,7 @@
   import ModeTime from './components/ModeTime.svelte';
   import ModeBudget from './components/ModeBudget.svelte';
   import ModeEnergy from './components/ModeEnergy.svelte';
+  import ModeEfficiency from './components/ModeEfficiency.svelte';
   import Tooltip from './components/Tooltip.svelte';
   import { PBJT_TL_RATE } from './lib/constants.js';
   import { persisted, persist } from './lib/persist.js';
@@ -29,6 +30,9 @@
   let availableMinutes = g('availableMinutes', DEFAULTS.availableMinutes);
   let budget           = g('budget', DEFAULTS.budget);
   let energyKwh        = g('energyKwh', DEFAULTS.energyKwh);
+  let meterStart       = g('meterStart', DEFAULTS.meterStart);
+  let meterEnd         = g('meterEnd', DEFAULTS.meterEnd);
+  let socEnd           = g('socEnd', DEFAULTS.socEnd);
   let efficiency       = g('efficiency', CHARGING_EFFICIENCY);
   let selectedEV       = g('selectedEV', 'custom');
   let homeDaya         = g('homeDaya', HOME_TARIFFS[2].label);
@@ -62,6 +66,9 @@
     persist('availableMinutes', availableMinutes);
     persist('budget', budget);
     persist('energyKwh', energyKwh);
+    persist('meterStart', meterStart);
+    persist('meterEnd', meterEnd);
+    persist('socEnd', socEnd);
     persist('efficiency', efficiency);
     persist('selectedEV', selectedEV);
     persist('homeDaya', homeDaya);
@@ -78,6 +85,9 @@
     availableMinutes,
     budget,
     energyKwh,
+    meterStart,
+    meterEnd,
+    socEnd,
     efficiency,
     selectedEV,
     homeDaya,
@@ -88,6 +98,7 @@
     { id: 'time',    icon: '⏱️', label: T.tabTime,    tooltip: T.tooltipTime    },
     { id: 'budget',  icon: '💰', label: T.tabBudget,  tooltip: T.tooltipBudget  },
     { id: 'energy',  icon: '⚡', label: T.tabEnergy,  tooltip: T.tooltipEnergy  },
+    { id: 'efficiency', icon: '📊', label: T.tabEfficiency, tooltip: T.tooltipEfficiency },
     { id: 'history', icon: '📋', label: T.tabHistory, tooltip: T.tooltipHistory },
   ];
 
@@ -141,7 +152,7 @@
     <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-1.5 sm:p-2 flex gap-1 sm:gap-2">
       {#each tabs as tab}
         <div class="flex-1 min-w-0 flex flex-col items-center gap-1">
-          <!-- Di layar sempit ikon ditaruh di atas label supaya 5 tab tetap muat -->
+          <!-- Di layar sempit ikon ditaruh di atas label supaya 6 tab tetap muat -->
           <button
             class="w-full py-2 sm:py-2.5 px-1 sm:px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200
               flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5
@@ -198,6 +209,15 @@
           <ModeEnergy
             {batteryCapacity} {currentBattery} {chargerPower} {tariffPerKwh} {selectedEV} {efficiency}
             bind:energyKwh
+            {sharedValid}
+            pbjt_rate={activePBJTRate}
+            {T}
+            onResult={onModeResult}
+          />
+        {:else if activeTab === 'efficiency'}
+          <ModeEfficiency
+            {batteryCapacity} {currentBattery} {tariffPerKwh}
+            bind:meterStart bind:meterEnd bind:socEnd bind:efficiency
             {sharedValid}
             pbjt_rate={activePBJTRate}
             {T}

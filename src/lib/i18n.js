@@ -33,6 +33,8 @@ export const translations = {
     tooltipBudget: 'Masukkan anggaran biaya yang dimiliki. App akan menghitung energi dan % baterai yang bisa didapat.',
     tooltipEnergy: 'Masukkan jumlah kWh yang tertera di SPKLU atau meteran. App akan menghitung biaya, waktu, dan % baterai yang didapat.',
     tooltipHistory: 'Lihat log pengisian dan statistik penggunaan listrik kamu.',
+    tabEfficiency: 'Efisiensi',
+    tooltipEfficiency: 'Ukur efisiensi pengisian sebenarnya dari angka meter PLN dan % baterai sebelum dan sesudah mengisi.',
 
     // Save session
     saveSession: 'Simpan Sesi',
@@ -93,6 +95,24 @@ export const translations = {
     energyKwhInfo: 'Angka kWh yang tertera di layar SPKLU atau meteran',
     warningEnergyOverCapacity: 'Energi ini melebihi sisa kapasitas baterai. Baterai akan penuh sebelum seluruh energi terpakai.',
 
+    // Mode Efisiensi
+    efficiencyIntro: 'Catat angka kWh di meter PLN dan % baterai mobil sebelum dan sesudah mengisi daya.',
+    meterStartLabel: 'Meter PLN Awal',
+    meterEndLabel: 'Meter PLN Akhir',
+    meterInfo: 'Meter pascabayar bertambah, sisa kWh token prabayar berkurang. Keduanya bisa dipakai.',
+    socEndLabel: 'SOC Akhir',
+    socStartNote: (pct) => `SOC awal mengikuti "Baterai Saat Ini" di atas (${pct}%).`,
+    measuredEfficiency: 'Efisiensi Terukur',
+    effRatingHigh: 'Sangat efisien',
+    effRatingNormal: 'Normal',
+    effRatingLow: 'Rendah',
+    effLosses: (kwh) => `${kwh} kWh hilang sebagai panas`,
+    effPrecisionHint: 'Rentang ± lebar karena % baterai dibulatkan. Ukur sesi pengisian yang lebih panjang agar lebih akurat.',
+    effApply: (pct) => `Pakai ${pct}% sebagai efisiensi pengisian`,
+    effApplied: '✓ Sudah dipakai sebagai efisiensi pengisian',
+    effOver100: 'Hasil di atas 100% tidak mungkin. Periksa angka meter, % baterai, dan kapasitas baterai (pakai kapasitas usable, bukan gross).',
+    effOutOfSliderRange: 'Hasil ini di luar rentang slider efisiensi (60–95%), jadi tidak bisa dipakai otomatis. Periksa kembali angka yang dimasukkan.',
+
     // Result
     costBreakdown: 'Rincian Biaya',
     energyCostLabel: 'Biaya Energi',
@@ -112,6 +132,9 @@ export const translations = {
     errorBudgetZero: 'Biaya harus lebih dari Rp0.',
     errorBatteryFull: 'Baterai sudah penuh.',
     errorEnergyZero: 'Energi harus lebih dari 0 kWh.',
+    errorMeterInvalid: 'Isi kedua angka meter dengan angka 0 atau lebih.',
+    errorMeterSame: 'Angka meter awal dan akhir masih sama. Isi angka meter setelah mengisi daya.',
+    errorSocEndMin: 'SOC akhir harus lebih besar dari SOC awal.',
 
     // Misc
     progressBarLabel: 'Segmen berwarna = energi yang akan diisi',
@@ -165,6 +188,8 @@ export const translations = {
     tooltipBudget: 'Enter your budget. The app will calculate how much energy and battery % you can get.',
     tooltipEnergy: 'Enter the kWh shown on the charging station or meter. The app will calculate the cost, time, and battery % gained.',
     tooltipHistory: 'View your charging log and electricity usage statistics.',
+    tabEfficiency: 'Efficiency',
+    tooltipEfficiency: 'Measure your real charging efficiency from the electricity meter and battery % before and after charging.',
 
         // Save session
     saveSession: 'Save Session',
@@ -225,6 +250,24 @@ export const translations = {
     energyKwhInfo: 'The kWh shown on the charging station or meter display',
     warningEnergyOverCapacity: 'This energy exceeds the remaining battery capacity. The battery will be full before all of it is used.',
 
+    // Mode Efficiency
+    efficiencyIntro: 'Note the kWh on the electricity meter and the car\'s battery % before and after charging.',
+    meterStartLabel: 'Meter Start',
+    meterEndLabel: 'Meter End',
+    meterInfo: 'A postpaid meter counts up and a prepaid token meter counts down. Either works.',
+    socEndLabel: 'End SOC',
+    socStartNote: (pct) => `Start SOC follows "Current Battery" above (${pct}%).`,
+    measuredEfficiency: 'Measured Efficiency',
+    effRatingHigh: 'Very efficient',
+    effRatingNormal: 'Normal',
+    effRatingLow: 'Low',
+    effLosses: (kwh) => `${kwh} kWh lost as heat`,
+    effPrecisionHint: 'The ± range is wide because battery % is rounded. Measure a longer charging session for better accuracy.',
+    effApply: (pct) => `Use ${pct}% as charging efficiency`,
+    effApplied: '✓ Now used as charging efficiency',
+    effOver100: 'A result above 100% is not possible. Check the meter readings, battery %, and battery capacity (use usable, not gross capacity).',
+    effOutOfSliderRange: 'This result is outside the efficiency slider range (60–95%), so it can\'t be applied automatically. Double-check the numbers you entered.',
+
     // Result
     costBreakdown: 'Cost Breakdown',
     energyCostLabel: 'Energy Cost',
@@ -244,6 +287,9 @@ export const translations = {
     errorBudgetZero: 'Budget must be greater than Rp0.',
     errorBatteryFull: 'Battery is already full.',
     errorEnergyZero: 'Energy must be greater than 0 kWh.',
+    errorMeterInvalid: 'Enter both meter readings as 0 or more.',
+    errorMeterSame: 'The start and end meter readings are the same. Enter the reading after charging.',
+    errorSocEndMin: 'End SOC must be greater than start SOC.',
 
     // Misc
     progressBarLabel: 'Colored segment = energy to be charged',

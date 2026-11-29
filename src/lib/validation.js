@@ -30,6 +30,16 @@ export function validateEnergy({ energyKwh }, T) {
   return '';
 }
 
+export function validateEfficiency({ meterStart, meterEnd, socStart, socEnd }, T) {
+  // Input number yang dikosongkan bernilai null, dan null >= 0 bernilai true, jadi cek isFinite dulu
+  const validReading = v => Number.isFinite(v) && v >= 0;
+  return {
+    meterError: !validReading(meterStart) || !validReading(meterEnd) ? T.errorMeterInvalid
+      : meterStart === meterEnd ? T.errorMeterSame : '',
+    socEndError: socEnd <= socStart ? T.errorSocEndMin : '',
+  };
+}
+
 export function clamp(val, min, max) {
   return Math.min(Math.max(val, min), max);
 }

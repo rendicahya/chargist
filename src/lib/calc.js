@@ -80,6 +80,22 @@ export function calcEnergy({ energyKwh, batteryCapacity, currentBattery, charger
   return { energyFromGrid: energyKwh, energyToBattery, exceedsCapacity, chargingHours, chargingMinutes, batteryGained, finalBattery, energyCost, pbjt, totalCost };
 }
 
+// Efisiensi aktual dari dua bacaan meter PLN dan SOC awal/akhir.
+// Selisih meter diambil nilai mutlaknya: meter pascabayar naik, sisa kWh token prabayar turun.
+// Angka SOC di dashboard biasanya bulat ke 1%, jadi energi baterai bisa meleset ±1% kapasitas
+// (dua bacaan × ±0,5%); itu yang dijadikan rentang ketidakpastian efisiensi.
+export function calcEfficiency({ meterStart, meterEnd, socStart, socEnd, batteryCapacity, tariffPerKwh, pbjt_rate }) {
+  const energyFromGrid = Math.abs(meterEnd - meterStart);
+  const energyToBattery = batteryCapacity * (socEnd - socStart) / 100;
+  const efficiency = energyFromGrid > 0 ? energyToBattery / energyFromGrid : 0;
+  const uncertainty = energyFromGrid > 0 ? (batteryCapacity * 0.01) / energyFromGrid : 0;
+  const losses = energyFromGrid - energyToBattery;
+  const energyCost = energyFromGrid * tariffPerKwh;
+  const pbjt = energyCost * pbjt_rate;
+  const totalCost = energyCost + pbjt;
+  return { energyFromGrid, energyToBattery, efficiency, uncertainty, losses, energyCost, pbjt, totalCost };
+}
+
 export function calcRange(fullRange, batteryPercent) {
   return Math.round(fullRange * batteryPercent / 100);
 }
