@@ -13,7 +13,7 @@ const NUMERIC_RANGES = {
   efficiency: [0.6, 0.95],
   meterStart: [0, 9999999],
   meterEnd: [0, 9999999],
-  socEnd: [0, 100],
+  socStart: [0, 100],
 };
 
 const ALLOWED_VALUES = {
@@ -37,7 +37,7 @@ const PARAM_KEYS = {
   efficiency: 'eff',
   meterStart: 'm0',
   meterEnd: 'm1',
-  socEnd: 'soc1',
+  socStart: 'soc0',
   selectedEV: 'ev',
   homeDaya: 'daya',
 };

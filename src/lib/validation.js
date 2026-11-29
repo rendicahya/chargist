@@ -36,7 +36,7 @@ export function validateEfficiency({ meterStart, meterEnd, socStart, socEnd }, T
   return {
     meterError: !validReading(meterStart) || !validReading(meterEnd) ? T.errorMeterInvalid
       : meterStart === meterEnd ? T.errorMeterSame : '',
-    socEndError: socEnd <= socStart ? T.errorSocEndMin : '',
+    socError: socStart >= socEnd ? T.errorSocStartMax : '',
   };
 }
 

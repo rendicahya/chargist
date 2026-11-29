@@ -13,7 +13,7 @@ export const DEFAULTS = {
   energyKwh: 20,
   meterStart: 0,
   meterEnd: 0,
-  socEnd: 80,
+  socStart: 20,
 };
 
 export const EV_PRESETS = [

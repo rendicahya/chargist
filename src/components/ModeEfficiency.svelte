@@ -8,7 +8,9 @@
   import CostBreakdown from './CostBreakdown.svelte';
 
   export let batteryCapacity, currentBattery, tariffPerKwh;
-  export let meterStart, meterEnd, socEnd;
+  // Diukur setelah mengisi daya: "Baterai Saat Ini" = SOC akhir, slider di sini = SOC awal
+  export let meterStart, meterEnd, socStart;
+  $: socEnd = currentBattery;
   export let efficiency; // efisiensi pengisian di Data Kendaraan; bisa diisi dari hasil ukur
   export let sharedValid;
   export let pbjt_rate;
@@ -19,9 +21,9 @@
   const EFF_MIN = 0.6;
   const EFF_MAX = 0.95;
 
-  $: errors = validateEfficiency({ meterStart, meterEnd, socStart: currentBattery, socEnd }, T);
-  $: result = calcEfficiency({ meterStart, meterEnd, socStart: currentBattery, socEnd, batteryCapacity, tariffPerKwh, pbjt_rate });
-  $: showResult = sharedValid && !errors.meterError && !errors.socEndError;
+  $: errors = validateEfficiency({ meterStart, meterEnd, socStart, socEnd }, T);
+  $: result = calcEfficiency({ meterStart, meterEnd, socStart, socEnd, batteryCapacity, tariffPerKwh, pbjt_rate });
+  $: showResult = sharedValid && !errors.meterError && !errors.socError;
   $: pct = result.efficiency * 100;
   $: impossible = result.efficiency > 1;
   $: rating = pct >= 90 ? T.effRatingHigh : pct >= 80 ? T.effRatingNormal : T.effRatingLow;
@@ -39,6 +41,7 @@
     onResult(showResult && !impossible ? {
       energyFromGrid: result.energyFromGrid,
       cost: result.totalCost,
+      batteryStart: socStart,
       batteryEnd: socEnd,
     } : null);
   }
@@ -57,17 +60,17 @@
 {/if}
 
 <SliderInput
-  id="socEnd"
-  label={T.socEndLabel}
-  bind:value={socEnd}
+  id="socStart"
+  label={T.socStartLabel}
+  bind:value={socStart}
   min={0} max={100} unit="%"
   tickMin="0%" tickMid="50%" tickMax="100%"
-  secondaryValue={batteryCapacity > 0 ? `${(batteryCapacity * socEnd / 100).toFixed(1)} kWh` : null}
+  secondaryValue={batteryCapacity > 0 ? `${(batteryCapacity * socStart / 100).toFixed(1)} kWh` : null}
 />
-<p class="text-xs text-slate-400 -mt-3">{T.socStartNote(currentBattery)}</p>
-{#if errors.socEndError}<p class="text-xs text-red-500 -mt-3">{errors.socEndError}</p>{/if}
+<p class="text-xs text-slate-400 -mt-3">{T.socEndNote(socEnd)}</p>
+{#if errors.socError}<p class="text-xs text-red-500 -mt-3">{errors.socError}</p>{/if}
 
-<ProgressBar mode="target" {currentBattery} targetBattery={socEnd} {T} />
+<ProgressBar mode="target" currentBattery={socStart} targetBattery={socEnd} {T} />
 
 {#if showResult}
   <div class="space-y-3 pt-2 border-t border-slate-100">

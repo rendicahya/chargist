@@ -31,7 +31,7 @@
   let energyKwh        = g('energyKwh', DEFAULTS.energyKwh);
   let meterStart       = g('meterStart', DEFAULTS.meterStart);
   let meterEnd         = g('meterEnd', DEFAULTS.meterEnd);
-  let socEnd           = g('socEnd', DEFAULTS.socEnd);
+  let socStart         = g('socStart', DEFAULTS.socStart);
   let efficiency       = g('efficiency', CHARGING_EFFICIENCY);
   let selectedEV       = g('selectedEV', 'custom');
   let homeDaya         = g('homeDaya', HOME_TARIFFS[2].label);
@@ -67,7 +67,7 @@
     persist('energyKwh', energyKwh);
     persist('meterStart', meterStart);
     persist('meterEnd', meterEnd);
-    persist('socEnd', socEnd);
+    persist('socStart', socStart);
     persist('efficiency', efficiency);
     persist('selectedEV', selectedEV);
     persist('homeDaya', homeDaya);
@@ -86,7 +86,7 @@
     energyKwh,
     meterStart,
     meterEnd,
-    socEnd,
+    socStart,
     efficiency,
     selectedEV,
     homeDaya,
@@ -219,7 +219,7 @@
         {:else if activeTab === 'efficiency'}
           <ModeEfficiency
             {batteryCapacity} {currentBattery} {tariffPerKwh}
-            bind:meterStart bind:meterEnd bind:socEnd bind:efficiency
+            bind:meterStart bind:meterEnd bind:socStart bind:efficiency
             {sharedValid}
             pbjt_rate={activePBJTRate}
             {T}
@@ -236,7 +236,8 @@
         sessionData={{
           evModel: selectedEV !== 'custom' ? selectedEV : null,
           batteryCapacity,
-          batteryStart: currentBattery,
+          // Mode Efisiensi diisi setelah mengisi daya, jadi SOC awalnya dilaporkan sendiri
+          batteryStart: sessionResult.batteryStart ?? currentBattery,
           batteryEnd: Math.round(sessionResult.batteryEnd * 10) / 10,
           energyFromGrid: sessionResult.energyFromGrid,
           cost: sessionResult.cost,
