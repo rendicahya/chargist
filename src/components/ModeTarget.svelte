@@ -1,6 +1,6 @@
 <script>
   import ProgressBar from './ProgressBar.svelte';
-  import { calcTarget } from '../lib/calc.js';
+  import { calcTarget, batteryEquivalent } from '../lib/calc.js';
   import { EV_PRESETS } from '../lib/constants.js';
   import RangeInfo from './RangeInfo.svelte';
   import BBMCompare from './BBMCompare.svelte';
@@ -44,7 +44,7 @@
   bind:value={targetBattery}
   min={0} max={100} unit="%"
   tickMin="0%" tickMid="50%" tickMax="100%"
-  secondaryValue={batteryCapacity > 0 ? `${(batteryCapacity * targetBattery / 100).toFixed(1)} kWh` : null}
+  secondaryValue={batteryEquivalent(batteryCapacity, targetBattery, evPreset)}
   warning={T.warningOver80}
   warningThreshold={80}
 />

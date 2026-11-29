@@ -2,6 +2,7 @@
   import { EV_PRESETS, CHARGER_PRESETS, HOME_TARIFFS } from '../lib/constants.js';
   import SliderInput from './SliderInput.svelte';
   import NumberInput from './NumberInput.svelte';
+  import { batteryEquivalent } from '../lib/calc.js';
 
   export let batteryCapacity, currentBattery, chargerPower;
   export let batteryCapacityError, chargerPowerError, currentBatteryError;
@@ -12,7 +13,9 @@
   export let T;
 
   // Diturunkan dari daya charger supaya selalu sinkron dengan nilai yang dihitung (termasuk dari URL)
-  let selectedCharger = CHARGER_PRESETS.find(p => p.power === chargerPower)?.label ?? 'custom';
+  $: evPreset = selectedEV !== 'custom' ? EV_PRESETS.find(p => p.label === selectedEV) : null;
+
+  let selectedCharger =CHARGER_PRESETS.find(p => p.power === chargerPower)?.label ?? 'custom';
 
   function onLocationChange(val) {
     location = val;
@@ -97,7 +100,7 @@
         bind:value={currentBattery}
         min={0} max={100} unit="%"
         tickMin="0%" tickMid="50%" tickMax="100%"
-        secondaryValue={batteryCapacity > 0 ? `${(batteryCapacity * currentBattery / 100).toFixed(1)} kWh` : null}
+        secondaryValue={batteryEquivalent(batteryCapacity, currentBattery, evPreset)}
         error={currentBatteryError}
       />
 

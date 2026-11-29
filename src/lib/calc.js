@@ -84,6 +84,13 @@ export function calcRange(fullRange, batteryPercent) {
   return Math.round(fullRange * batteryPercent / 100);
 }
 
+// Teks ekuivalen untuk slider baterai, mis. "30.0 kWh · ~150 km" (range hanya jika ada preset EV)
+export function batteryEquivalent(capacity, batteryPercent, evPreset) {
+  if (!(capacity > 0)) return null;
+  const kwh = `${(capacity * batteryPercent / 100).toFixed(1)} kWh`;
+  return evPreset ? `${kwh} · ~${calcRange(evPreset.range, batteryPercent)} km` : kwh;
+}
+
 export function calcBBMCost(distanceKm) {
   const litersNeeded = distanceKm / BBM_EFFICIENCY;
   return {
