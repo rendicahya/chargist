@@ -18,7 +18,7 @@
     <p class="text-sm font-semibold text-slate-700">{T.energyLabel}</p>
   </div>
 
-  <div class="grid grid-cols-2 gap-2 text-center">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
     <div class="flex justify-between items-center bg-white rounded-lg px-3 py-2 border border-emerald-100">
       <div>
         <p class="text-xs text-slate-400">{T.energyFromGrid}</p>

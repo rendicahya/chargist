@@ -69,7 +69,6 @@ export const translations = {
 
     // Mode Target
     targetBatteryLabel: 'Baterai Target',
-    warningOver80: 'Pengisian di atas 80% memperlambat laju pengisian dan dapat mempercepat degradasi baterai jangka panjang.',
     energyFromGrid: 'Energi dari PLN',
     energyToBattery: 'Energi ke Baterai',
     chargingTime: 'Waktu Pengisian',
@@ -202,7 +201,6 @@ export const translations = {
 
     // Mode Target
     targetBatteryLabel: 'Target Battery',
-    warningOver80: 'Charging above 80% slows down the charging rate and may accelerate long-term battery degradation.',
     energyFromGrid: 'Energy from Grid',
     energyToBattery: 'Energy to Battery',
     chargingTime: 'Charging Time',

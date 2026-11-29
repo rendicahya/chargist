@@ -27,7 +27,7 @@
         <p class="text-xs text-slate-400">{rangeGained} km ÷ {T.bbmEfficiencyValue} km/L = {bbm.liters.toFixed(2)} L</p>
       </div>
     </div>
-    <div class="grid grid-cols-2 gap-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div class="bg-white rounded-lg px-3 py-3 border border-orange-100 space-y-1">
         <p class="text-xs text-slate-400">{T.bbmPertalite}</p>
         <p class="text-xs text-slate-400">{bbm.liters.toFixed(2)} L × Rp10.000</p>

@@ -45,8 +45,6 @@
   min={0} max={100} unit="%"
   tickMin="0%" tickMid="50%" tickMax="100%"
   secondaryValue={batteryEquivalent(batteryCapacity, targetBattery, evPreset)}
-  warning={T.warningOver80}
-  warningThreshold={80}
 />
 {#if targetBatteryError}<p class="text-xs text-red-500 mt-0.5">{targetBatteryError}</p>{/if}
 

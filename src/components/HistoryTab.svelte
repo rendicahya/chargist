@@ -160,16 +160,17 @@
                 </span>
               </div>
 
-              <div class="grid grid-cols-3 gap-2 text-center">
-                <div class="bg-slate-50 rounded-lg px-2 py-2">
+              <!-- Layar sempit: baris label-kiri/nilai-kanan; sm+: tiga kolom -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2">
+                <div class="flex items-center justify-between gap-2 sm:block sm:text-center bg-slate-50 rounded-lg px-3 py-2">
                   <p class="text-xs text-slate-400">{T.colBattery}</p>
                   <p class="text-sm font-bold text-slate-700">{entry.batteryStart}% → {entry.batteryEnd}%</p>
                 </div>
-                <div class="bg-slate-50 rounded-lg px-2 py-2">
+                <div class="flex items-center justify-between gap-2 sm:block sm:text-center bg-slate-50 rounded-lg px-3 py-2">
                   <p class="text-xs text-slate-400">{T.colEnergy}</p>
                   <p class="text-sm font-bold text-slate-700">{entry.energyFromGrid.toFixed(2)} kWh</p>
                 </div>
-                <div class="bg-slate-50 rounded-lg px-2 py-2">
+                <div class="flex items-center justify-between gap-2 sm:block sm:text-center bg-slate-50 rounded-lg px-3 py-2">
                   <p class="text-xs text-slate-400">{T.colCost}</p>
                   <p class="text-sm font-bold text-slate-700">{formatRupiah(entry.cost)}</p>
                 </div>

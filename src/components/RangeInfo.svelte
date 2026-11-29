@@ -9,6 +9,9 @@
   $: rangeBefore = evPreset ? calcRange(evPreset.range, batteryStart) : null;
   $: rangeAfter  = evPreset ? calcRange(evPreset.range, batteryEnd) : null;
   $: rangeGained = (rangeBefore !== null && rangeAfter !== null) ? rangeAfter - rangeBefore : null;
+
+  // Di layar sempit tiap kotak jadi baris (label kiri, nilai kanan); di sm+ jadi kolom
+  const cell = 'flex items-center justify-between gap-2 sm:block sm:text-center rounded-lg px-3 py-2';
 </script>
 
 {#if evPreset && rangeGained !== null}
@@ -22,16 +25,16 @@
       </div>
       <p class="text-sm font-semibold text-slate-700">{T.estimatedRange} <span class="text-xs font-normal text-slate-400">({evPreset.standard})</span></p>
     </div>
-    <div class="grid grid-cols-3 gap-2 text-center">
-      <div class="bg-white rounded-lg px-2 py-2 border border-violet-100">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+      <div class="{cell} bg-white border border-violet-100">
         <p class="text-xs text-slate-400">{T.rangeBeforeLabel}</p>
         <p class="text-base font-bold text-slate-700">~{rangeBefore} <span class="text-xs font-normal text-slate-400">km</span></p>
       </div>
-      <div class="bg-white rounded-lg px-2 py-2 border border-violet-100">
+      <div class="{cell} bg-white border border-violet-100">
         <p class="text-xs text-slate-400">{T.rangeAfterLabel}</p>
         <p class="text-base font-bold text-slate-700">~{rangeAfter} <span class="text-xs font-normal text-slate-400">km</span></p>
       </div>
-      <div class="bg-violet-100 rounded-lg px-2 py-2 border border-violet-200">
+      <div class="{cell} bg-violet-100 border border-violet-200">
         <p class="text-xs text-slate-400">+{T.rangeGainedLabel}</p>
         <p class="text-base font-bold text-violet-700">+{rangeGained} <span class="text-xs font-normal text-violet-500">km</span></p>
       </div>
