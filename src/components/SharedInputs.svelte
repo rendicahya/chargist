@@ -6,6 +6,7 @@
 
   export let batteryCapacity, currentBattery, chargerPower;
   export let batteryCapacityError, chargerPowerError, currentBatteryError;
+  export let currentBatteryLabel = null; // label pengganti, mis. "SOC Akhir" di mode Efisiensi
   export let location;
   export let selectedEV;
   export let homeDaya;
@@ -96,7 +97,7 @@
 
       <SliderInput
         id="currentBattery"
-        label={T.currentBatteryLabel}
+        label={currentBatteryLabel ?? T.currentBatteryLabel}
         bind:value={currentBattery}
         min={0} max={100} unit="%"
         tickMin="0%" tickMid="50%" tickMax="100%"

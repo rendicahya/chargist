@@ -144,6 +144,7 @@
       batteryCapacityError={shared.batteryCapacityError}
       chargerPowerError={shared.chargerPowerError}
       currentBatteryError={shared.currentBatteryError}
+      currentBatteryLabel={activeTab === 'efficiency' ? T.socEndLabel : null}
       {T}
     />
 

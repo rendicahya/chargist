@@ -100,7 +100,8 @@ export const translations = {
     meterEndLabel: 'Meter PLN Akhir',
     meterInfo: 'Meter pascabayar bertambah, sisa kWh token prabayar berkurang. Keduanya bisa dipakai.',
     socStartLabel: 'SOC Awal (sebelum mengisi)',
-    socEndNote: (pct) => `SOC akhir diambil dari "Baterai Saat Ini" di atas (${pct}%). Isi dengan % baterai setelah mengisi.`,
+    socEndLabel: 'SOC Akhir',
+    socEndNote: (pct) => `SOC akhir diisi di slider "SOC Akhir" di atas (${pct}%), yaitu % baterai setelah mengisi.`,
     measuredEfficiency: 'Efisiensi Terukur',
     effRatingHigh: 'Sangat efisien',
     effRatingNormal: 'Normal',
@@ -133,7 +134,7 @@ export const translations = {
     errorEnergyZero: 'Energi harus lebih dari 0 kWh.',
     errorMeterInvalid: 'Isi kedua angka meter dengan angka 0 atau lebih.',
     errorMeterSame: 'Angka meter awal dan akhir masih sama. Isi angka meter setelah mengisi daya.',
-    errorSocStartMax: 'SOC awal harus lebih kecil dari SOC akhir ("Baterai Saat Ini").',
+    errorSocStartMax: 'SOC awal harus lebih kecil dari SOC akhir.',
 
     // Misc
     progressBarLabel: 'Segmen berwarna = energi yang akan diisi',
@@ -254,7 +255,8 @@ export const translations = {
     meterEndLabel: 'Meter End',
     meterInfo: 'A postpaid meter counts up and a prepaid token meter counts down. Either works.',
     socStartLabel: 'Start SOC (before charging)',
-    socEndNote: (pct) => `End SOC is taken from "Current Battery" above (${pct}%). Set it to the battery % after charging.`,
+    socEndLabel: 'End SOC',
+    socEndNote: (pct) => `End SOC is set with the "End SOC" slider above (${pct}%), i.e. the battery % after charging.`,
     measuredEfficiency: 'Measured Efficiency',
     effRatingHigh: 'Very efficient',
     effRatingNormal: 'Normal',
@@ -287,7 +289,7 @@ export const translations = {
     errorEnergyZero: 'Energy must be greater than 0 kWh.',
     errorMeterInvalid: 'Enter both meter readings as 0 or more.',
     errorMeterSame: 'The start and end meter readings are the same. Enter the reading after charging.',
-    errorSocStartMax: 'Start SOC must be lower than end SOC ("Current Battery").',
+    errorSocStartMax: 'Start SOC must be lower than end SOC.',
 
     // Misc
     progressBarLabel: 'Colored segment = energy to be charged',
