@@ -1,4 +1,4 @@
-import { EV_PRESETS, HOME_TARIFFS } from './constants.js';
+import { EV_PRESETS, HOME_TARIFFS, LEGACY_EV_LABELS } from './constants.js';
 
 // Rentang valid untuk setiap nilai numerik (sama dengan batas input di UI)
 const NUMERIC_RANGES = {
@@ -51,6 +51,7 @@ export function sanitizeStateValue(key, value) {
     return Number.isFinite(parsed) && parsed >= min && parsed <= max ? parsed : undefined;
   }
   if (key in ALLOWED_VALUES) {
+    if (key === 'selectedEV') value = LEGACY_EV_LABELS[value] ?? value;
     return ALLOWED_VALUES[key].includes(value) ? value : undefined;
   }
   return undefined;
