@@ -96,7 +96,6 @@ export const translations = {
     warningEnergyOverCapacity: 'Energi ini melebihi sisa kapasitas baterai. Baterai akan penuh sebelum seluruh energi terpakai.',
 
     // Mode Efisiensi
-    efficiencyIntro: 'Catat angka kWh di meter PLN dan % baterai mobil sebelum dan sesudah mengisi daya.',
     meterStartLabel: 'Meter PLN Awal',
     meterEndLabel: 'Meter PLN Akhir',
     meterInfo: 'Meter pascabayar bertambah, sisa kWh token prabayar berkurang. Keduanya bisa dipakai.',
@@ -251,7 +250,6 @@ export const translations = {
     warningEnergyOverCapacity: 'This energy exceeds the remaining battery capacity. The battery will be full before all of it is used.',
 
     // Mode Efficiency
-    efficiencyIntro: 'Note the kWh on the electricity meter and the car\'s battery % before and after charging.',
     meterStartLabel: 'Meter Start',
     meterEndLabel: 'Meter End',
     meterInfo: 'A postpaid meter counts up and a prepaid token meter counts down. Either works.',

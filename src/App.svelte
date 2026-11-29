@@ -7,7 +7,6 @@
   import ModeBudget from './components/ModeBudget.svelte';
   import ModeEnergy from './components/ModeEnergy.svelte';
   import ModeEfficiency from './components/ModeEfficiency.svelte';
-  import Tooltip from './components/Tooltip.svelte';
   import { PBJT_TL_RATE } from './lib/constants.js';
   import { persisted, persist } from './lib/persist.js';
   import { CHARGING_EFFICIENCY } from './lib/constants.js';
@@ -149,20 +148,19 @@
     />
 
   <!-- Tab Switcher -->
-    <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-1.5 sm:p-2 flex gap-1 sm:gap-2">
+    <!-- HP: 3 kolom × 2 baris supaya label tidak berdesakan; layar lebar: 6 kolom -->
+    <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-1.5 sm:p-2 grid grid-cols-3 sm:grid-cols-6 gap-1.5">
       {#each tabs as tab}
-        <div class="flex-1 min-w-0 flex flex-col items-center gap-1">
-          <!-- Di layar sempit ikon ditaruh di atas label supaya 6 tab tetap muat -->
-          <button
-            class="w-full py-2 sm:py-2.5 px-1 sm:px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200
-              flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5
-              {activeTab === tab.id ? 'bg-emerald-500 text-white shadow' : 'text-slate-500 hover:bg-slate-50'}"
-            on:click={() => onTabChange(tab.id)}>
-            <span aria-hidden="true">{tab.icon}</span>
-            <span class="truncate max-w-full">{tab.label}</span>
-          </button>
-          <Tooltip text={tab.tooltip} />
-        </div>
+        <button
+          class="min-w-0 py-2.5 px-2 rounded-xl text-sm font-semibold transition-all duration-200
+            flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0.5
+            {activeTab === tab.id ? 'bg-emerald-500 text-white shadow' : 'text-slate-500 bg-slate-50 sm:bg-transparent hover:bg-slate-100'}"
+          aria-pressed={activeTab === tab.id}
+          title={tab.tooltip}
+          on:click={() => onTabChange(tab.id)}>
+          <span aria-hidden="true">{tab.icon}</span>
+          <span class="truncate max-w-full">{tab.label}</span>
+        </button>
       {/each}
     </div>
 
@@ -172,6 +170,10 @@
         <h2 class="text-white font-semibold text-base tracking-wide">
           {modeTitle}
         </h2>
+        <!-- Penjelasan mode (dulu tooltip "?" di tiap tab, yang tidak bisa di-hover di HP) -->
+        {#if activeTabInfo?.tooltip}
+          <p class="text-xs text-slate-300 mt-1">{activeTabInfo.tooltip}</p>
+        {/if}
       </div>
       <div class="p-6 space-y-5">
         {#if activeTab === 'target'}

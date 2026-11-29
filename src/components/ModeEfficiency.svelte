@@ -44,8 +44,6 @@
   }
 </script>
 
-<p class="text-xs text-slate-500">{T.efficiencyIntro}</p>
-
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
   <NumberInput id="meterStart" label={T.meterStartLabel} bind:value={meterStart}
     min={0} max={9999999} step={0.01} unit="kWh" />
