@@ -93,6 +93,14 @@ export const translations = {
     // Mode Energi
     energyKwhLabel: 'Energi dari PLN',
     energyKwhInfo: 'Angka kWh yang tertera di layar SPKLU atau meteran',
+    energyInputKwh: 'Jumlah kWh',
+    energyInputMeter: 'Target meter PLN',
+    meterNowLabel: 'Meter PLN Sekarang',
+    meterTargetLabel: 'Meter PLN Target',
+    meterTargetInfo: (kwh) => `Selisih ${kwh} kWh. Isi SOC sebelum mengisi di "Baterai Saat Ini". Meter token prabayar yang angkanya turun juga bisa.`,
+    stopAtSoc: 'Hentikan pengisian di SOC',
+    stopAtSocNote: (pct) => `Perkiraan memakai efisiensi pengisian ${pct}%. Ukur efisiensi mobil Anda di tab Efisiensi agar lebih tepat.`,
+    errorMeterTargetSame: 'Meter target masih sama dengan meter sekarang.',
     warningEnergyOverCapacity: 'Energi ini melebihi sisa kapasitas baterai. Baterai akan penuh sebelum seluruh energi terpakai.',
 
     // Mode Efisiensi
@@ -248,6 +256,14 @@ export const translations = {
     // Mode Energy
     energyKwhLabel: 'Energy from Grid',
     energyKwhInfo: 'The kWh shown on the charging station or meter display',
+    energyInputKwh: 'kWh amount',
+    energyInputMeter: 'Meter target',
+    meterNowLabel: 'Meter Reading Now',
+    meterTargetLabel: 'Target Meter Reading',
+    meterTargetInfo: (kwh) => `Difference: ${kwh} kWh. Set the SOC before charging in "Current Battery". Prepaid token meters that count down also work.`,
+    stopAtSoc: 'Stop charging at SOC',
+    stopAtSocNote: (pct) => `Estimated with a ${pct}% charging efficiency. Measure your car's efficiency in the Efficiency tab for a closer estimate.`,
+    errorMeterTargetSame: 'The target reading is the same as the current reading.',
     warningEnergyOverCapacity: 'This energy exceeds the remaining battery capacity. The battery will be full before all of it is used.',
 
     // Mode Efficiency

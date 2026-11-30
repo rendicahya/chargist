@@ -1,6 +1,7 @@
 <script>
   export let T;
   export let finalBattery;
+  export let label = null;
 </script>
 
 <div class="flex items-center gap-3 bg-blue-50 border border-blue-100 rounded-xl px-4 py-4">
@@ -13,7 +14,7 @@
     </svg>
   </div>
   <div>
-    <p class="text-xs text-slate-500 font-medium">{T.batteryFinal}</p>
+    <p class="text-xs text-slate-500 font-medium">{label ?? T.batteryFinal}</p>
     <p class="text-xl font-bold text-slate-800">{finalBattery.toFixed(1)} <span class="text-sm font-normal text-slate-500">%</span></p>
   </div>
 </div>

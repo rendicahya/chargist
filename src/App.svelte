@@ -32,6 +32,8 @@
   let meterStart       = g('meterStart', DEFAULTS.meterStart);
   let meterEnd         = g('meterEnd', DEFAULTS.meterEnd);
   let socStart         = g('socStart', DEFAULTS.socStart);
+  let meterTarget      = g('meterTarget', DEFAULTS.meterTarget);
+  let energyInput      = g('energyInput', 'kwh');
   let efficiency       = g('efficiency', CHARGING_EFFICIENCY);
   let selectedEV       = g('selectedEV', 'custom');
   let homeDaya         = g('homeDaya', HOME_TARIFFS[2].label);
@@ -68,6 +70,8 @@
     persist('meterStart', meterStart);
     persist('meterEnd', meterEnd);
     persist('socStart', socStart);
+    persist('meterTarget', meterTarget);
+    persist('energyInput', energyInput);
     persist('efficiency', efficiency);
     persist('selectedEV', selectedEV);
     persist('homeDaya', homeDaya);
@@ -87,6 +91,8 @@
     meterStart,
     meterEnd,
     socStart,
+    meterTarget,
+    energyInput,
     efficiency,
     selectedEV,
     homeDaya,
@@ -211,7 +217,7 @@
         {:else if activeTab === 'energy'}
           <ModeEnergy
             {batteryCapacity} {currentBattery} {chargerPower} {tariffPerKwh} {selectedEV} {efficiency}
-            bind:energyKwh
+            bind:energyKwh bind:energyInput bind:meterStart bind:meterTarget
             {sharedValid}
             pbjt_rate={activePBJTRate}
             {T}

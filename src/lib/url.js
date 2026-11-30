@@ -14,11 +14,13 @@ const NUMERIC_RANGES = {
   meterStart: [0, 9999999],
   meterEnd: [0, 9999999],
   socStart: [0, 100],
+  meterTarget: [0, 9999999],
 };
 
 const ALLOWED_VALUES = {
   tab: ['target', 'time', 'budget', 'energy', 'efficiency', 'history'],
   location: ['home', 'spklu'],
+  energyInput: ['kwh', 'meter'],
   selectedEV: [...EV_PRESETS.map(p => p.label), 'custom'],
   homeDaya: HOME_TARIFFS.map(t => t.label),
 };
@@ -38,6 +40,8 @@ const PARAM_KEYS = {
   meterStart: 'm0',
   meterEnd: 'm1',
   socStart: 'soc0',
+  meterTarget: 'mt',
+  energyInput: 'ein',
   selectedEV: 'ev',
   homeDaya: 'daya',
 };

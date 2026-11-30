@@ -30,12 +30,17 @@ export function validateEnergy({ energyKwh }, T) {
   return '';
 }
 
-export function validateEfficiency({ meterStart, meterEnd, socStart, socEnd }, T) {
+// Dua bacaan meter PLN harus angka >= 0 dan tidak sama
+export function validateMeterPair(a, b, T, sameMessage) {
   // Input number yang dikosongkan bernilai null, dan null >= 0 bernilai true, jadi cek isFinite dulu
   const validReading = v => Number.isFinite(v) && v >= 0;
+  if (!validReading(a) || !validReading(b)) return T.errorMeterInvalid;
+  return a === b ? sameMessage : '';
+}
+
+export function validateEfficiency({ meterStart, meterEnd, socStart, socEnd }, T) {
   return {
-    meterError: !validReading(meterStart) || !validReading(meterEnd) ? T.errorMeterInvalid
-      : meterStart === meterEnd ? T.errorMeterSame : '',
+    meterError: validateMeterPair(meterStart, meterEnd, T, T.errorMeterSame),
     socError: socStart >= socEnd ? T.errorSocStartMax : '',
   };
 }

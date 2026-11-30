@@ -14,6 +14,7 @@ export const DEFAULTS = {
   meterStart: 0,
   meterEnd: 0,
   socStart: 20,
+  meterTarget: 0,
 };
 
 export const EV_PRESETS = [
