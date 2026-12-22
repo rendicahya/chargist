@@ -20,6 +20,15 @@
   let updateAvailable = false;
   onMount(() => watchForUpdate(() => updateAvailable = true));
 
+  // Tema awal sudah dipasang oleh skrip di index.html (simpanan atau preferensi sistem)
+  let dark = document.documentElement.classList.contains('dark');
+  function toggleTheme() {
+    dark = !dark;
+    document.documentElement.classList.toggle('dark', dark);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f172a' : '#10b981');
+    persist('theme', dark ? 'dark' : 'light');
+  }
+
   // Isian di URL hanya dipakai sekali per URL. Shortcut layar utama HP menyimpan URL
   // saat dipasang; tanpa ini, URL lama itu menimpa isian terakhir setiap kali app dibuka.
   const search = window.location.search;
@@ -143,9 +152,28 @@
         <h1 class="text-lg font-bold text-slate-800 leading-tight">{T.appTitle}</h1>
         <p class="text-xs text-slate-400">{T.appSubtitle}</p>
       </div>
+      <button type="button"
+        on:click={toggleTheme}
+        aria-label={dark ? T.themeLight : T.themeDark}
+        title={dark ? T.themeLight : T.themeDark}
+        class="ml-auto p-1.5 rounded-xl border border-slate-200 bg-white text-slate-600
+               hover:bg-slate-50 transition-colors">
+        {#if dark}
+          <!-- Matahari: pindah ke mode terang -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        {:else}
+          <!-- Bulan: pindah ke mode gelap -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        {/if}
+      </button>
       <button
         on:click={() => langStore.toggle()}
-        class="ml-auto px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200
+        class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200
                bg-white text-slate-600 hover:bg-slate-50 transition-colors">
         {lang === 'id' ? 'EN' : 'ID'}
       </button>

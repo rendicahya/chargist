@@ -162,6 +162,8 @@ export const translations = {
     footer: 'Dibuat dengan ❤️ untuk komunitas EV Indonesia',
     updateAvailable: 'Versi baru tersedia',
     updateButton: 'Perbarui',
+    themeDark: 'Mode gelap',
+    themeLight: 'Mode terang',
   },
 
   en: {
@@ -327,6 +329,8 @@ export const translations = {
     footer: 'Made with ❤️ for the Indonesian EV community',
     updateAvailable: 'A new version is available',
     updateButton: 'Update',
+    themeDark: 'Dark mode',
+    themeLight: 'Light mode',
   },
 };
 
