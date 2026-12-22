@@ -15,7 +15,12 @@
   import HistoryTab from './components/HistoryTab.svelte';
   import SaveSessionButton from './components/SaveSessionButton.svelte';
 
-  const urlState = urlToState({});
+  // Isian di URL hanya dipakai sekali per URL. Shortcut layar utama HP menyimpan URL
+  // saat dipasang; tanpa ini, URL lama itu menimpa isian terakhir setiap kali app dibuka.
+  const search = window.location.search;
+  const freshUrl = search.length > 1 && search !== persisted('appliedUrl');
+  const urlState = freshUrl ? urlToState({}) : {};
+  if (freshUrl) persist('appliedUrl', search);
   // URL diutamakan, lalu localStorage; nilai yang tidak valid jatuh ke default
   const g = (key, def) => urlState[key] ?? sanitizeStateValue(key, persisted(key)) ?? def;
 
