@@ -7,6 +7,9 @@
  * Selektor ".dark .x" lebih spesifik daripada ".x", jadi menimpa utilitas aslinya
  * tanpa harus menambahkan varian dark: di setiap komponen.
  */
+/* "only light" stops browsers' forced dark mode (Brave Night mode, Chrome Auto Dark)
+   from re-darkening the page when the user has picked the light theme. */
+html { color-scheme: only light; }
 html.dark { color-scheme: dark; }
 
 /* Latar halaman */
