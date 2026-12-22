@@ -160,6 +160,8 @@ export const translations = {
     energyLabel: 'Energi',
 
     footer: 'Dibuat dengan ❤️ untuk komunitas EV Indonesia',
+    updateAvailable: 'Versi baru tersedia',
+    updateButton: 'Perbarui',
   },
 
   en: {
@@ -323,6 +325,8 @@ export const translations = {
     energyLabel: 'Energy',
 
     footer: 'Made with ❤️ for the Indonesian EV community',
+    updateAvailable: 'A new version is available',
+    updateButton: 'Update',
   },
 };
 

@@ -14,6 +14,11 @@
   import { langStore, t } from './lib/i18n.js';
   import HistoryTab from './components/HistoryTab.svelte';
   import SaveSessionButton from './components/SaveSessionButton.svelte';
+  import { onMount } from 'svelte';
+  import { watchForUpdate } from './lib/updateCheck.js';
+
+  let updateAvailable = false;
+  onMount(() => watchForUpdate(() => updateAvailable = true));
 
   // Isian di URL hanya dipakai sekali per URL. Shortcut layar utama HP menyimpan URL
   // saat dipasang; tanpa ini, URL lama itu menimpa isian terakhir setiap kali app dibuka.
@@ -146,6 +151,18 @@
       </button>
     </div>
   </header>
+
+  {#if updateAvailable}
+    <div class="fixed bottom-4 inset-x-4 z-20 max-w-md mx-auto flex items-center gap-3
+                bg-slate-800 text-white rounded-2xl shadow-lg px-4 py-3" role="status">
+      <p class="text-sm flex-1">{T.updateAvailable}</p>
+      <button type="button"
+        class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-sm font-semibold transition-colors"
+        on:click={() => window.location.reload()}>
+        {T.updateButton}
+      </button>
+    </div>
+  {/if}
 
   <main class="max-w-2xl mx-auto px-4 py-8 space-y-6">
 
