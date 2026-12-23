@@ -68,7 +68,7 @@
 <ProgressBar mode="time" {currentBattery} finalBattery={result.finalBattery} batteryGained={result.batteryGained} {T} />
 
 {#if showResult}
-  <div class="space-y-3 pt-2 border-t border-slate-100">
+  <div class="space-y-3">
 
     <EnergyInfo
       {T}

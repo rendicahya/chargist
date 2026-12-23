@@ -73,7 +73,7 @@
 <ProgressBar mode="target" currentBattery={socStart} targetBattery={socEnd} {T} />
 
 {#if showResult}
-  <div class="space-y-3 pt-2 border-t border-slate-100">
+  <div class="space-y-3">
 
     <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-4 space-y-3">
       <div class="flex flex-wrap items-end justify-between gap-2">
