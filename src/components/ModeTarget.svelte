@@ -51,7 +51,7 @@
 <ProgressBar mode="target" {currentBattery} {targetBattery} {T} />
 
 {#if showResult}
-  <div class="space-y-3 pt-2 border-t border-slate-100">
+  <div class="space-y-3">
 
     <EnergyInfo
       {T}
