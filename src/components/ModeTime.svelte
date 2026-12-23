@@ -8,6 +8,7 @@
   import CostBreakdown from './CostBreakdown.svelte';
   import BatteryFinalBox from './BatteryFinalBox.svelte';
   import NumberInput from './NumberInput.svelte';
+  import ReorderList from './ReorderList.svelte';
 
   export let batteryCapacity, currentBattery, chargerPower, tariffPerKwh;
   export let availableHours, availableMinutes;
@@ -70,22 +71,7 @@
 {#if showResult}
   <div class="space-y-3">
 
-    <EnergyInfo
-      {T}
-      energyFromGrid={result.energyFromGrid}
-      energyToBattery={result.energyToBattery}
-      {efficiency}
-    />
-
-    <BatteryFinalBox {T} finalBattery={result.finalBattery} />
-
-    <RangeInfo
-      {T} {evPreset}
-      batteryStart={currentBattery}
-      batteryEnd={result.finalBattery}
-    />
-
-    <!-- Notifikasi selesai lebih cepat -->
+    <!-- Notifikasi selesai lebih cepat; tetap di atas, tidak ikut diurutkan -->
     {#if chargeComplete}
       <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -95,22 +81,41 @@
       </div>
     {/if}
 
-    <CostBreakdown
-      {T}
-      energyFromGrid={result.energyFromGrid}
-      {tariffPerKwh}
-      energyCost={result.energyCost}
-      pbjt={result.pbjt}
-      {pbjt_rate}
-      totalCost={result.totalCost}
-    />
-
-    <BBMCompare
-      {T} {evPreset}
-      batteryStart={currentBattery}
-      batteryEnd={result.finalBattery}
-      totalCost={result.totalCost}
-    />
+    <ReorderList {T} storageKey="order-time" ids={['energy', 'final', 'range', 'cost', 'bbm']} let:item>
+      {#if item === 'energy'}
+        <EnergyInfo
+          {T}
+          energyFromGrid={result.energyFromGrid}
+          energyToBattery={result.energyToBattery}
+          {efficiency}
+        />
+      {:else if item === 'final'}
+        <BatteryFinalBox {T} finalBattery={result.finalBattery} />
+      {:else if item === 'range'}
+        <RangeInfo
+          {T} {evPreset}
+          batteryStart={currentBattery}
+          batteryEnd={result.finalBattery}
+        />
+      {:else if item === 'cost'}
+        <CostBreakdown
+          {T}
+          energyFromGrid={result.energyFromGrid}
+          {tariffPerKwh}
+          energyCost={result.energyCost}
+          pbjt={result.pbjt}
+          {pbjt_rate}
+          totalCost={result.totalCost}
+        />
+      {:else if item === 'bbm'}
+        <BBMCompare
+          {T} {evPreset}
+          batteryStart={currentBattery}
+          batteryEnd={result.finalBattery}
+          totalCost={result.totalCost}
+        />
+      {/if}
+    </ReorderList>
 
   </div>
 {/if}

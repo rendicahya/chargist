@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Boks hasil yang tidak menampilkan apa-apa (mis. Estimasi Jarak tanpa preset mobil)
+   disembunyikan beserta pegangan drag-nya, supaya tidak meninggalkan celah */
+.reorder-item:not(:has(> :not(.reorder-handle))) { display: none; }
+
 /*
  * Mode gelap: kelas .dark di <html> memetakan ulang warna Tailwind yang dipakai app.
  * Selektor ".dark .x" lebih spesifik daripada ".x", jadi menimpa utilitas aslinya

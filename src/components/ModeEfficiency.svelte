@@ -6,6 +6,7 @@
   import ProgressBar from './ProgressBar.svelte';
   import EnergyInfo from './EnergyInfo.svelte';
   import CostBreakdown from './CostBreakdown.svelte';
+  import ReorderList from './ReorderList.svelte';
 
   export let batteryCapacity, currentBattery, tariffPerKwh;
   // Diukur setelah mengisi daya: "Baterai Saat Ini" = SOC akhir, slider di sini = SOC awal
@@ -73,8 +74,9 @@
 <ProgressBar mode="target" currentBattery={socStart} targetBattery={socEnd} {T} />
 
 {#if showResult}
+  <ReorderList {T} storageKey="order-efficiency" ids={['measured', 'energy', 'cost']} let:item>
+  {#if item === 'measured'}
   <div class="space-y-3">
-
     <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-4 space-y-3">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
@@ -113,7 +115,8 @@
         <p class="text-xs text-amber-700">{impossible ? T.effOver100 : T.effOutOfSliderRange}</p>
       </div>
     {/if}
-
+  </div>
+  {:else if item === 'energy'}
     <EnergyInfo
       {T}
       energyFromGrid={result.energyFromGrid}
@@ -121,7 +124,7 @@
       efficiency={result.efficiency}
       capped={impossible}
     />
-
+  {:else if item === 'cost'}
     <CostBreakdown
       {T}
       energyFromGrid={result.energyFromGrid}
@@ -131,6 +134,6 @@
       {pbjt_rate}
       totalCost={result.totalCost}
     />
-
-  </div>
+  {/if}
+  </ReorderList>
 {/if}

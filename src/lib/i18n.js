@@ -74,6 +74,7 @@ export const translations = {
     energyFromGrid: 'Energi dari PLN',
     energyToBattery: 'Energi ke Baterai',
     chargingTime: 'Waktu Pengisian',
+    dragToReorder: 'Seret untuk mengubah urutan (atau tekan panah atas/bawah)',
     estimatedRange: 'Estimasi Jarak',
     basedOnBattery: (pct) => `Berdasarkan ${pct}% baterai`,
 
@@ -241,6 +242,7 @@ export const translations = {
     energyFromGrid: 'Energy from Grid',
     energyToBattery: 'Energy to Battery',
     chargingTime: 'Charging Time',
+    dragToReorder: 'Drag to reorder (or press up/down arrow)',
     estimatedRange: 'Est. Range',
     basedOnBattery: (pct) => `Based on ${pct}% battery`,
 

@@ -8,6 +8,7 @@
   import CostBreakdown from './CostBreakdown.svelte';
   import ChargingTimeBox from './ChargingTimeBox.svelte';
   import SliderInput from './SliderInput.svelte';
+  import ReorderList from './ReorderList.svelte';
 
   export let batteryCapacity, currentBattery, chargerPower, tariffPerKwh;
   export let targetBattery, targetBatteryError;
@@ -51,39 +52,39 @@
 <ProgressBar mode="target" {currentBattery} {targetBattery} {T} />
 
 {#if showResult}
-  <div class="space-y-3">
-
-    <EnergyInfo
-      {T}
-      energyFromGrid={result.energyFromGrid}
-      energyToBattery={result.energyNeeded}
-      {efficiency}
-    />
-
-    <RangeInfo
-      {T} {evPreset}
-      batteryStart={currentBattery}
-      batteryEnd={targetBattery}
-    />
-
-    <ChargingTimeBox {T} {timeLabel} />
-
-    <CostBreakdown
-      {T}
-      energyFromGrid={result.energyFromGrid}
-      {tariffPerKwh}
-      energyCost={result.energyCost}
-      pbjt={result.pbjt}
-      {pbjt_rate}
-      totalCost={result.totalCost}
-    />
-
-    <BBMCompare
-      {T} {evPreset}
-      batteryStart={currentBattery}
-      batteryEnd={targetBattery}
-      totalCost={result.totalCost}
-    />
-
-  </div>
+  <ReorderList {T} storageKey="order-target" ids={['energy', 'range', 'time', 'cost', 'bbm']} let:item>
+    {#if item === 'energy'}
+      <EnergyInfo
+        {T}
+        energyFromGrid={result.energyFromGrid}
+        energyToBattery={result.energyNeeded}
+        {efficiency}
+      />
+    {:else if item === 'range'}
+      <RangeInfo
+        {T} {evPreset}
+        batteryStart={currentBattery}
+        batteryEnd={targetBattery}
+      />
+    {:else if item === 'time'}
+      <ChargingTimeBox {T} {timeLabel} />
+    {:else if item === 'cost'}
+      <CostBreakdown
+        {T}
+        energyFromGrid={result.energyFromGrid}
+        {tariffPerKwh}
+        energyCost={result.energyCost}
+        pbjt={result.pbjt}
+        {pbjt_rate}
+        totalCost={result.totalCost}
+      />
+    {:else if item === 'bbm'}
+      <BBMCompare
+        {T} {evPreset}
+        batteryStart={currentBattery}
+        batteryEnd={targetBattery}
+        totalCost={result.totalCost}
+      />
+    {/if}
+  </ReorderList>
 {/if}
